@@ -22,6 +22,8 @@ Use this skill to test browser games the way players experience them: through bo
 - Prefer Playwright or equivalent browser automation already available in the repo.
 - When the game is canvas or WebGL heavy, screenshots are mandatory because DOM assertions alone miss visual regressions.
 - Use screenshots to judge playfield obstruction and HUD weight, not just correctness of text or layout.
+- For static canvas demos opened from `file://`, beware that drawing local image files can taint the canvas and make `getImageData()` fail. Prefer serving the page over local HTTP, or precompute image metrics into a manifest when the demo must work directly from disk.
+- To confirm animation playback, capture timed screenshot pairs or canvas snapshots and compare pixels; a single visible frame does not prove the animation is advancing.
 - When deterministic automation is not practical, do a structured manual pass and capture evidence.
 - For 3D rendering bugs or unexplained frame cost, use SpectorJS and browser performance tooling rather than guessing from code alone.
 
